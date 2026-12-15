@@ -3,6 +3,7 @@ import hmac
 import json
 import os
 import re
+from random import Random
 import secrets
 import sqlite3
 import time
@@ -157,13 +158,24 @@ def room(room_id: int, db=Depends(connection)):
     return dict(row)
 
 
-def class_hours(room: int, day: date) -> range:
-    # Регулярные учебные занятия отличаются по аудиториям и дням недели.
+def class_hours(room: int, day: date) -> list[int]:
+    # Условное расписание стабильно для каждой пары «аудитория и неделя».
     weekday = day.weekday()
-    if weekday >= 5 or (room + weekday) % 3 == 0:
-        return range(0)
-    start = 10 + (room + weekday * 2) % 6
-    return range(start, start + 3)
+    if weekday >= 5:
+        return []
+    monday = day - timedelta(days=weekday)
+    weekly = Random(f"{room}:{monday.isoformat()}")
+    windows = [(day_index, first, last) for day_index in range(5)
+               for first, last in ((9, 13), (14, 18))]
+    selected = weekly.sample(windows, weekly.randint(3, 7))
+    durations = [1, 2, 3] + [weekly.randint(1, 3) for _ in selected[3:]]
+    weekly.shuffle(durations)
+    hours = []
+    for (day_index, first, last), duration in zip(selected, durations):
+        start = weekly.randint(first, last - duration)
+        if day_index == weekday:
+            hours.extend(range(start, start + duration))
+    return hours
 
 
 @app.get("/api/schedule")

@@ -505,7 +505,7 @@ footer .logo {
 }
 
 .legend .taken::before {
-    background: #e2e4df;
+    background: #f3d9d4;
     content: "–";
     line-height: 13px;
     text-align: center;
@@ -555,8 +555,8 @@ footer .logo {
 }
 
 .slots .busy {
-    background: #f0f0ec;
-    color: #656b65;
+    background: #f3d9d4;
+    color: #763b36;
     font-weight: 400;
     text-decoration: line-through;
 }
@@ -793,8 +793,8 @@ button.link:hover { text-decoration:underline; }
 .today h3 { color:#175843; }
 .slots a, .slots span { display:block; padding:9px 0; }
 .slots a:hover, .slots a:focus-visible { background:#175843; color:white; border-radius:6px; }
-.slots .past { background:#ecefeb; color:#5f6863; font-weight:400; }
-.legend .past-key::before { background:#ecefeb; }
+.slots .past { background:#e9e2f1; color:#5d506f; font-weight:400; }
+.legend .past-key::before { background:#e9e2f1; }
 .schedule #days { margin-top:16px; }
 .auth { max-width:540px; margin:24px auto; }
 .auth h2 { margin-bottom:15px; }
