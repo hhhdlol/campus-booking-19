@@ -6,6 +6,8 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
+      - key: DEMO_EMAIL
+        sync: false
       - key: DEMO_PASSWORD
         sync: false
       - key: COOKIE_SECURE

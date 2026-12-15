@@ -210,9 +210,8 @@ const server=http.createServer(async(req,res)=>{
 async function start(){
     if(config.DEMO_PASSWORD && config.DEMO_PASSWORD.length>=8){
         const hash=await makeHash(config.DEMO_PASSWORD)
-        run('INSERT OR IGNORE INTO users(name,email,password_hash) VALUES(?,?,?)','Демо','demo@example.com',hash)
+        run('INSERT OR IGNORE INTO users(name,email,password_hash) VALUES(?,?,?)','Демо',config.DEMO_EMAIL||'demo@example.com',hash)
     }
     server.listen(Number(config.PORT||3000),config.HOST||'127.0.0.1',()=>console.log('Booking ready: '+server.address().port))
 }
 start()
-
