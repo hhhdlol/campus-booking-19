@@ -69,6 +69,7 @@ nav [aria-current], nav button.current {
 
 
 nav button {
+    font: inherit;
     background: transparent;
     border: 0;
     padding: 0;
@@ -639,6 +640,72 @@ button:disabled {
 
 .choose a {
     margin-left: 0;
+}
+
+.account-page > h1 { margin-bottom: 6px; }
+.account-lead { margin-bottom: 24px; }
+.account-dashboard { margin: 0 0 34px; }
+.account-summary { display:grid; grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(150px,.65fr)); gap:14px; }
+.account-identity, .account-metric, .account-reservations { background:#fffef8; border:1px solid #d5dfd6; border-radius:12px; }
+.account-identity { display:flex; align-items:center; gap:16px; min-width:0; padding:20px 22px; }
+.account-avatar { display:grid; place-items:center; width:52px; height:52px; flex:none; border-radius:50%; background:#dce9df; color:#175843; font-size:22px; font-weight:700; }
+.account-user { display:grid; min-width:0; gap:2px; flex:1; }
+.account-label, .account-metric small { color:#627167; font-size:13px; }
+.account-user strong { font-size:18px; }
+.account-email { color:#46594f; overflow-wrap:anywhere; }
+.account-logout { flex:none; padding:8px; }
+.account-metric { display:flex; flex-direction:column; justify-content:center; min-height:112px; padding:17px 20px; }
+.account-metric > span { color:#46594f; font-size:14px; }
+.account-metric strong { margin:1px 0; color:#175843; font-size:30px; line-height:1.15; }
+.account-reservations { margin-top:18px; padding:24px; }
+.account-section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; padding-bottom:16px; border-bottom:1px solid #d5dfd6; }
+.account-section-heading h2 { margin:0 0 4px; }
+.account-section-heading p { font-size:14px; }
+.account-text-link { flex:none; font-weight:600; }
+.account-booking-list { display:grid; }
+.account-booking { display:grid; grid-template-columns:minmax(180px,.7fr) minmax(180px,1fr) auto; align-items:center; gap:18px; padding:17px 2px; border-bottom:1px solid #e1e7e0; }
+.account-booking:last-child { border-bottom:0; padding-bottom:2px; }
+.account-booking-time, .account-booking-room { display:grid; gap:3px; }
+.account-booking-time strong, .account-booking-room a { color:#242d29; font-weight:600; }
+.account-booking-time span, .account-booking-room span, .account-past-label { color:#627167; font-size:14px; }
+.account-booking.is-upcoming .account-booking-room span { color:#175843; }
+.account-cancel { justify-self:end; }
+.account-empty { display:grid; grid-template-columns:46px minmax(0,1fr) auto; align-items:center; gap:16px; padding:24px 2px 2px; }
+.account-empty-mark { display:grid; place-items:center; width:42px; height:42px; border:1px solid #b9cbbd; border-radius:50%; color:#175843; font-size:22px; }
+.account-empty h3 { margin:0 0 4px; font-size:18px; }
+.account-empty p { font-size:14px; }
+.account-empty .catalog-link { margin:0; white-space:nowrap; }
+.booking-confirmation { margin:16px 0 0; padding:11px 14px; border-left:3px solid #175843; background:#edf3ec; }
+.booking-start { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,.8fr); gap:34px; align-items:center; margin:4px 0 32px; padding:32px; border:1px solid #d5dfd6; border-radius:12px; background:#fffef8; }
+.booking-start-main { max-width:540px; }
+.booking-kicker { color:#175843; font-size:12px; font-weight:700; letter-spacing:.08em; }
+.booking-start h2 { margin:10px 0 8px; font-size:clamp(23px,3vw,30px); }
+.booking-start-main p { max-width:480px; }
+.booking-start .catalog-link { margin:22px 0 0; }
+.booking-steps { display:grid; gap:0; margin:0; padding:0; list-style:none; }
+.booking-steps li { display:grid; grid-template-columns:38px minmax(0,1fr); align-items:start; gap:12px; padding:14px 0; border-bottom:1px solid #e1e7e0; }
+.booking-steps li:last-child { border-bottom:0; }
+.booking-steps li > span { color:#175843; font-size:13px; font-weight:700; }
+.booking-steps li div { display:grid; gap:2px; }
+.booking-steps strong { font-size:15px; }
+.booking-steps small { color:#627167; font-size:13px; }
+
+@media (max-width: 800px) {
+    .account-summary { grid-template-columns:1fr 1fr; }
+    .account-identity { grid-column:1 / -1; }
+    .booking-start { grid-template-columns:1fr; gap:20px; padding:24px; }
+}
+@media (max-width: 560px) {
+    .account-identity { flex-wrap:wrap; }
+    .account-logout { margin-left:auto; }
+    .account-section-heading { align-items:flex-start; flex-direction:column; }
+    .account-booking { grid-template-columns:1fr auto; gap:8px 14px; }
+    .account-booking-room { grid-column:1; }
+    .account-booking .account-cancel, .account-booking .account-past-label { grid-column:2; grid-row:1 / span 2; align-self:center; }
+    .account-empty { grid-template-columns:42px minmax(0,1fr); }
+    .account-empty .catalog-link { grid-column:2; justify-self:start; }
+    .account-reservations { padding:18px; }
+    .booking-start { padding:20px; }
 }
 
 

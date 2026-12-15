@@ -241,22 +241,46 @@ async function profile(user) {
     const current=now()
     const future = b => b.day>current.day || b.day===current.day && b.start>current.hour
     rows.sort((a,b)=>Number(future(b))-Number(future(a)) || a.day.localeCompare(b.day) || a.start-b.start)
+    const upcoming=rows.filter(future).length
+    const initial=escapeText((user.name.trim()[0]||'А').toLocaleUpperCase('ru-RU'))
     $('#account').innerHTML = `
-      <div class="columns">
-        <section class="panel">
-          <h2>${escapeText(user.name)}</h2>
-          <p>${escapeText(user.email)}</p>
-          <a class="catalog-link" href="catalog.html">Выбрать аудиторию</a>
-          <button class="link" id="logout">Выйти</button>
+      <div class="account-dashboard">
+        <section class="account-summary" aria-label="Сводка аккаунта">
+          <div class="account-identity">
+            <span class="account-avatar" aria-hidden="true">${initial}</span>
+            <div class="account-user">
+              <span class="account-label">Вы вошли как</span>
+              <strong>${escapeText(user.name)}</strong>
+              <span class="account-email">${escapeText(user.email)}</span>
+            </div>
+            <button class="link account-logout" id="logout">Выйти</button>
+          </div>
+          <div class="account-metric">
+            <span>Всего бронирований</span>
+            <strong>${rows.length}</strong>
+            <small>в вашем аккаунте</small>
+          </div>
+          <div class="account-metric">
+            <span>Предстоит</span>
+            <strong>${upcoming}</strong>
+            <small>будущих занятий</small>
+          </div>
         </section>
-        <section class="panel">
-          <h2>Мои бронирования</h2>
-          ${params.has('done')?'<p role="status">Бронирование оформлено.</p>':''}
-          ${rows.map(b=>`<div class="history">
-            <div><a href="rooms/room${b.room_id}.html">Аудитория ${b.room_id}</a>
-            <p>${dateLabel(b.day)}<br>${clock(b.start)}–${clock(b.finish)} МСК</p></div>
-            ${future(b)?'<button class="link" data-cancel="'+b.id+'">Отменить</button>':''}
-          </div>`).join('') || '<p>Здесь появятся ваши бронирования.</p>'}
+        <section class="account-reservations">
+          <div class="account-section-heading">
+            <div><h2>Мои бронирования</h2><p>Здесь можно проверить время и отменить будущую запись.</p></div>
+            <a class="account-text-link" href="catalog.html">Выбрать аудиторию <span aria-hidden="true">→</span></a>
+          </div>
+          ${params.has('done')?'<p class="booking-confirmation" role="status">Бронирование оформлено.</p>':''}
+          ${rows.length ? `<div class="account-booking-list">${rows.map(b=>`<article class="account-booking ${future(b)?'is-upcoming':'is-past'}">
+            <div class="account-booking-time"><strong>${dateLabel(b.day)}</strong><span>${clock(b.start)}–${clock(b.finish)} · МСК</span></div>
+            <div class="account-booking-room"><a href="rooms/room${b.room_id}.html">Аудитория ${b.room_id}</a><span>${future(b)?'Предстоит':'Завершено'}</span></div>
+            ${future(b)?'<button class="link account-cancel" data-cancel="'+b.id+'">Отменить</button>':'<span class="account-past-label">Запись завершена</span>'}
+          </article>`).join('')}</div>` : `<div class="account-empty">
+            <span class="account-empty-mark" aria-hidden="true">—</span>
+            <div><h3>Пока нет бронирований</h3><p>Откройте каталог, чтобы найти подходящую аудиторию и свободное время.</p></div>
+            <a class="catalog-link" href="catalog.html">Перейти в каталог</a>
+          </div>`}
         </section>
       </div>`
     $('#logout').onclick = async () => {
@@ -274,7 +298,19 @@ async function booking(user,rooms) {
     const area=$('#booking')
     const r=rooms.find(room=>room.id===roomId)
     if(!r){
-        area.innerHTML='<section class="panel choose"><h2>Выберите аудиторию</h2><p>Откройте расписание помещения и выберите свободное время.</p><a class="catalog-link" href="catalog.html">Открыть каталог →</a></section>'
+        area.innerHTML=`<section class="booking-start">
+          <div class="booking-start-main">
+            <span class="booking-kicker">СНАЧАЛА — АУДИТОРИЯ</span>
+            <h2>Выберите помещение для бронирования</h2>
+            <p>Сравните вместимость и оборудование, затем откройте расписание подходящей аудитории.</p>
+            <a class="catalog-link" href="catalog.html">Перейти к аудиториям <span aria-hidden="true">→</span></a>
+          </div>
+          <ol class="booking-steps" aria-label="Как оформить бронирование">
+            <li><span>01</span><div><strong>Выберите аудиторию</strong><small>Ориентируйтесь на вместимость и оборудование</small></div></li>
+            <li><span>02</span><div><strong>Найдите свободное время</strong><small>Проверьте расписание на странице помещения</small></div></li>
+            <li><span>03</span><div><strong>Подтвердите бронь</strong><small>Запись появится в личном кабинете</small></div></li>
+          </ol>
+        </section>`
         return
     }
     const current=now()
