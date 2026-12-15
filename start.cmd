@@ -1,16 +1,14 @@
 @echo off
 cd /d "%~dp0"
-where node.exe >nul 2>nul
-if not errorlevel 1 (
-  set "runtime=node.exe"
+if exist ".venv\Scripts\python.exe" goto run
+where py.exe >nul 2>nul
+if errorlevel 1 (
+  python -m venv .venv || exit /b 1
 ) else (
-  for /f "delims=" %%i in ('powershell -NoProfile -Command "Get-AppxPackage OpenAI.CodexPrimaryRuntime* | ForEach-Object {Join-Path $_.InstallLocation 'dependencies\node\bin\node.exe'} | Where-Object {Test-Path $_} | Select-Object -First 1"') do set "runtime=%%i"
+  py -3 -m venv .venv || exit /b 1
 )
-if not defined runtime (
-  echo Install Node.js 24 from https://nodejs.org/
-  pause
-  exit /b 1
-)
-echo Open http://127.0.0.1:3000
-"%runtime%" server.js
-pause
+:run
+if not defined DEMO_EMAIL set "DEMO_EMAIL=test@bk.ru"
+if not defined DEMO_PASSWORD set "DEMO_PASSWORD=ghjif0909"
+".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt || exit /b 1
+".venv\Scripts\python.exe" main.py

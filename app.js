@@ -169,7 +169,7 @@ async function api(path, body) {
             method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)
         })
     } catch { throw Error('Нет связи с сервером. Проверьте подключение.') }
-    if (!response.headers.get('content-type')?.includes('application/json')) throw Error('Для работы сайта запустите node server.js и откройте http://localhost:3000')
+    if (!response.headers.get('content-type')?.includes('application/json')) throw Error('Для работы сайта запустите start.cmd и откройте http://localhost:3000')
     const result = await response.json()
     if (!response.ok) throw Error(result.error)
     return result
@@ -421,4 +421,5 @@ async function init(){
 }
 init().catch(err=>message(err.message))
 window.addEventListener('pageshow', event=>{if(event.persisted) location.reload()})
+
 

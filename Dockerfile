@@ -1,11 +1,11 @@
-FROM node:24-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+FROM python:3.12-slim
 WORKDIR /app
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=10000 DB_PATH=/app/data/booking.sqlite
-RUN mkdir -p /app/data && chown node:node /app/data
-COPY package.json server.js test.js rooms.json app.js style.css *.html ./
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOST=0.0.0.0 PORT=10000 DB_PATH=/app/data/booking.sqlite
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt && useradd --system booking && mkdir data && chown booking data
+COPY main.py schema.sql rooms.json app.js style.css *.html ./
 COPY rooms/ ./rooms/
 COPY images/ ./images/
-USER node
-RUN node test.js
+USER booking
 EXPOSE 10000
-CMD ["node", "server.js"]
+CMD ["python", "main.py"]

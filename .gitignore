@@ -7,3 +7,6 @@ data/
 node_modules/
 *.log
 .vscode/
+
+.venv/
+__pycache__/

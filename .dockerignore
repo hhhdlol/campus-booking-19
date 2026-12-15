@@ -7,3 +7,6 @@ data
 node_modules
 .vscode
 *.zip
+
+.venv
+__pycache__
