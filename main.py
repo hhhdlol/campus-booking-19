@@ -157,12 +157,25 @@ def room(room_id: int, db=Depends(connection)):
     return dict(row)
 
 
+def class_hours(room: int, day: date) -> range:
+    # Регулярные учебные занятия отличаются по аудиториям и дням недели.
+    weekday = day.weekday()
+    if weekday >= 5 or (room + weekday) % 3 == 0:
+        return range(0)
+    start = 10 + (room + weekday * 2) % 6
+    return range(start, start + 3)
+
+
 @app.get("/api/schedule")
 def schedule(room: int, first: date = Query(alias="from"), db=Depends(connection)):
     require(db.execute("SELECT id FROM rooms WHERE id=?", (room,)).fetchone(), "Проверьте номер аудитории.")
     rows = db.execute("SELECT day,start,finish FROM bookings WHERE room_id=? AND day>=? AND day<?",
                       (room, first.isoformat(), (first+timedelta(days=7)).isoformat()))
-    return [{"day": day, "hour": hour} for day,start,finish in rows for hour in range(start,finish)]
+    busy = {(day, hour) for day, start, finish in rows for hour in range(start, finish)}
+    for offset in range(7):
+        day = first + timedelta(days=offset)
+        busy.update((day.isoformat(), hour) for hour in class_hours(room, day))
+    return [{"day": day, "hour": hour} for day, hour in sorted(busy)]
 
 
 @app.post("/api/feedback", status_code=201)
@@ -226,6 +239,8 @@ def book(data=Depends(fields), user=Depends(signed_in), db=Depends(connection)):
     require(type(start) is int and type(finish) is int and 9<=start<finish<=18,"Проверьте часы бронирования.")
     require(future(day,start),"Это время уже прошло.")
     require(chosen <= datetime.now(MOSCOW).date()+timedelta(weeks=14),"Выберите дату в ближайшие 14 недель.")
+    require(not any(start <= hour < finish for hour in class_hours(room, chosen)),
+            "В это время в аудитории идут занятия. Выберите другой интервал.", 409)
     try:
         cursor = db.execute("INSERT INTO bookings(user_id,room_id,day,start,finish) VALUES(?,?,?,?,?)",(user["id"],room,day,start,finish))
     except sqlite3.IntegrityError as exc:
