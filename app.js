@@ -269,7 +269,7 @@ async function profile(user) {
         <section class="account-reservations">
           <div class="account-section-heading">
             <div><h2>Мои бронирования</h2><p>Здесь можно проверить время и отменить будущую запись.</p></div>
-            <a class="account-text-link" href="catalog.html">Выбрать аудиторию <span aria-hidden="true">→</span></a>
+            ${rows.length?'<a class="account-text-link" href="catalog.html">Выбрать аудиторию <span aria-hidden="true">→</span></a>':''}
           </div>
           ${params.has('done')?'<p class="booking-confirmation" role="status">Бронирование оформлено.</p>':''}
           ${rows.length ? `<div class="account-booking-list">${rows.map(b=>`<article class="account-booking ${future(b)?'is-upcoming':'is-past'}">
@@ -277,7 +277,7 @@ async function profile(user) {
             <div class="account-booking-room"><a href="rooms/room${b.room_id}.html">Аудитория ${b.room_id}</a><span>${future(b)?'Предстоит':'Завершено'}</span></div>
             ${future(b)?'<button class="link account-cancel" data-cancel="'+b.id+'">Отменить</button>':'<span class="account-past-label">Запись завершена</span>'}
           </article>`).join('')}</div>` : `<div class="account-empty">
-            <span class="account-empty-mark" aria-hidden="true">—</span>
+            <span class="account-empty-mark" aria-hidden="true">+</span>
             <div><h3>Пока нет бронирований</h3><p>Откройте каталог, чтобы найти подходящую аудиторию и свободное время.</p></div>
             <a class="catalog-link" href="catalog.html">Перейти в каталог</a>
           </div>`}
