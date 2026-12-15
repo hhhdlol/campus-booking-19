@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: campus-booking-19
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: COOKIE_SECURE
+        value: "1"

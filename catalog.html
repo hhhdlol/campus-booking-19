@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог — Аудитории</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html"><img class="logo" src="images/logo.svg" alt="Аудитории"></a>
+            <nav aria-label="Основное меню">
+                <a href="index.html">Главная</a>
+                <button class="current" popovertarget="room-menu">Аудитории</button>
+                <div class="room-menu" id="room-menu" popover>
+                    <a href="catalog.html">Все аудитории</a>
+                </div>
+                <a href="booking.html">Бронирование</a>
+                <a href="contacts.html">Контакты</a>
+                <a id="accountLink" href="account.html">Войти</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <p id="status" role="status"></p>
+        <h1>Аудитории</h1>
+        <p>Корпус 1</p>
+        <details class="filter-box" open>
+            <summary>Фильтры и сортировка</summary>
+            <form class="filters" novalidate>
+            <label>Минимум мест
+                <input name="minimum" type="number" max="100" min="1" placeholder="Например, 20"><small class="error"></small>
+            </label>
+            <label>Оборудование
+                <select>
+                    <option>Любое</option>
+                    <option>Проектор</option>
+                    <option>Доска</option>
+                    <option>Компьютеры</option>
+                    <option>Микрофон</option>
+                    <option>Экран</option>
+                    <option>Камера</option>
+                    <option>Флипчарт</option>
+                </select>
+            </label>
+            <label>Сортировка
+                <select>
+                    <option>По номеру</option>
+                    <option>Сначала больше мест</option>
+                    <option>Сначала меньше мест</option>
+                </select>
+            </label>
+                <button type="reset">Сбросить</button>
+            </form>
+        </details>
+        <p id="count" aria-live="polite"></p>
+        <div class="rooms"></div>
+    </main>
+    <footer>
+        <div class="container">
+            <div><img class="logo" src="images/logo.svg" alt="Аудитории"><p>Для занятий и встреч</p></div>
+            <div><b>Разделы</b><a href="catalog.html">Каталог аудиторий</a><a href="booking.html">Бронирование</a></div>
+            <div>
+                <b>Контакты</b>
+                <a href="tel:+70001234567">+7 (000) 123-45-67</a>
+                <a href="mailto:rooms@campus.example">rooms@campus.example</a>
+                <a href="contacts.html">Адрес и часы работы</a>
+                <a href="contacts.html#feedback">Задать вопрос</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

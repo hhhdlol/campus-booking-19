@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Бронирование</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html"><img class="logo" src="images/logo.svg" alt="Аудитории"></a>
+            <nav aria-label="Основное меню">
+                <a href="index.html">Главная</a>
+                <button popovertarget="room-menu">Аудитории</button>
+                <div class="room-menu" id="room-menu" popover>
+                    <a href="catalog.html">Все аудитории</a>
+                </div>
+                <a href="booking.html" aria-current="page">Бронирование</a>
+                <a href="contacts.html">Контакты</a>
+                <a id="accountLink" href="account.html">Войти</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page">
+        <h1>Бронирование</h1>
+        <p id="status" role="status"></p>
+        <div id="booking"></div>
+    </main>
+    <footer>
+        <div class="container">
+            <div><img class="logo" src="images/logo.svg" alt="Аудитории"><p>Для занятий и встреч</p></div>
+            <div><b>Разделы</b><a href="catalog.html">Каталог аудиторий</a><a href="booking.html">Бронирование</a></div>
+            <div>
+                <b>Контакты</b>
+                <a href="tel:+70001234567">+7 (000) 123-45-67</a>
+                <a href="mailto:rooms@campus.example">rooms@campus.example</a>
+                <a href="contacts.html">Адрес и часы работы</a>
+                <a href="contacts.html#feedback">Задать вопрос</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="56" viewBox="0 0 238 56" role="img" aria-labelledby="name">
+  <title id="name">Аудитории</title>
+  <path d="M5 45V7H36V45H43" stroke="#175843" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M5 7L27 14V53L5 47Z" fill="#175843"/>
+  <circle cx="21" cy="33" r="2" fill="#FFFDF8"/>
+  <text x="54" y="38" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="600" fill="#242D29">Аудитории</text>
+</svg>
