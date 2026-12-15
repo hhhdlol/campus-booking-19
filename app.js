@@ -51,14 +51,14 @@ async function weather() {
         if (!res.ok) throw Error()
         const data = (await res.json()).current
         if (!Number.isFinite(data.temperature_2m)) throw Error()
-        message('Москва, ' + data.time.slice(11,16) + ' · ' + data.temperature_2m.toLocaleString('ru-RU') + ' °C', output)
+        const temperature = document.createElement('strong')
+        temperature.textContent = data.temperature_2m.toLocaleString('ru-RU') + ' °C'
+        output.replaceChildren(temperature, 'Москва, ' + data.time.slice(11,16))
     } catch {
         message('Не удалось получить погоду. Проверьте соединение и повторите запрос.', output)
     }
 }
 function contacts() {
-    weather()
-    $('#refresh').onclick = weather
     const form = $('#feedback')
     form.onsubmit = async event => {
         event.preventDefault()
@@ -402,6 +402,10 @@ async function booking(user,rooms) {
     await refresh()
 }
 async function init(){
+    if($('#weather')) {
+        weather()
+        $('#refresh').onclick = weather
+    }
     if($('#feedback')) contacts()
     const [rooms,user]=await Promise.all([api('rooms'),api('me')])
     $('#accountLink').textContent=user?'Кабинет':'Войти'

@@ -171,6 +171,51 @@ p {
     font-size: 18px;
 }
 
+.intro .campus-weather {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin: 22px 0 0;
+    border-top: 1px solid #ffffff40;
+    padding-top: 14px;
+    font-size: 15px;
+}
+
+.campus-weather #weather {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+}
+
+.campus-weather strong {
+    color: #fff;
+    font-size: 26px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.campus-weather button.link {
+    margin: 0;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    color: inherit;
+    font-size: 21px;
+    line-height: 1;
+}
+
+.campus-weather a {
+    color: inherit;
+    font-size: 13px;
+}
+
+.campus-weather a:hover, .campus-weather button.link:hover {
+    color: white;
+    text-decoration: underline;
+}
+
 .rooms article {
     position: relative;
     background: #fffef8;
