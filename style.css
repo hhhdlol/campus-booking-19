@@ -70,6 +70,7 @@ nav [aria-current], nav button.current {
 
 nav button {
     font: inherit;
+    font-weight: 600;
     background: transparent;
     border: 0;
     padding: 0;
